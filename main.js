@@ -30,18 +30,21 @@ async function render_svg(element, path) {
 
 const MyComponents = {
     Title: async () => await renderComponent('title', '/components/title/title.html'),
+    Menu: async () => await renderComponent('menu', '/components/menu/menu.html'),
+    NightButton: async () => await renderComponent('night_button', '/components/night-button/night-button.html'),
     Card: async () => await renderComponent('card', '/components/card/card.html'),
-    NightButton: async () => await renderComponent('night_button', '/components/card/night-button.html')
+    CardFolder: async () => await renderComponent('card_folder', '/components/card-folder/card-folder.html'),
+    CardCarousel: async () => await renderComponent('card_carousel', '/components/card-carousel/card-carousel.html'),
+    AboutMe: async () => await renderComponent('about_me', '/components/about-me/about-me.html'),
 };
 
 (async () => {
 
     const TitleData = [
         {
-            href: 'https://it.wikipedia.org/',
+            href: '#about',
             about: 'About Me',
             svg: '/photo/svg/portfolio.svg',
-            button: '',
         }
     ]
 
@@ -55,24 +58,54 @@ const MyComponents = {
         await render_svg(title.querySelector('div'), data.svg)
 
 
-        title.appendChild = await MyComponents.NightButton()
+        title.appendChild(await MyComponents.NightButton())
     }
+
+    await MyComponents.Menu()
+
+    const CardCarouselData = [
+        {
+            src: 'https://picsum.photos/3000/4000?random=7',
+            title: 'Prova 1',
+        },
+    ]
+
+    const CardFolderData = [
+        {
+            href: '',
+            src: 'https://picsum.photos/3000/4000?random=4',
+            svg: '/photo/svg/opere-da-muro.svg',
+        },
+    ]
 
     const CardData = [
         {
-            href: 'https://www.google.com/',
-            src: 'https://picsum.photos/200/300?random=1',
+            href: '',
+            src: 'https://picsum.photos/3000/4000?random=1',
             title: 'Card Title 1'
         },
         {
-            src: 'https://picsum.photos/200/300?random=2',
+            src: 'https://picsum.photos/3000/4000?random=2',
             title: 'Card Title 2'
         },
         {
-            src: 'https://picsum.photos/200/300?random=3',
+            src: 'https://picsum.photos/3000/4000?random=3',
             title: 'Card Title 3'
         }
     ]
+
+    for (const data of CardCarouselData) {
+        const card = await MyComponents.CardCarousel()
+        card.querySelector('h2').innerText = data.title
+        card.querySelector('img').src = data.src
+    }
+
+    for (const data of CardFolderData) {
+        const card = await MyComponents.CardFolder()
+        card.querySelector('a').href = data.href
+        card.querySelector('img').src = data.src
+        await render_svg(card.querySelector('div'), data.svg)
+    }
 
     for (const data of CardData) {
         const card = await MyComponents.Card()
@@ -80,4 +113,6 @@ const MyComponents = {
         card.querySelector('h2').innerText = data.title
         card.querySelector('img').src = data.src
     }
+
+    await MyComponents.AboutMe()
 })()

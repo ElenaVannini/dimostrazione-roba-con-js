@@ -1,0 +1,54 @@
+div[data-type="about_me"] {
+    grid-column-start: 1;
+    grid-column-end: 4;
+    text-align: center;
+    position: relative;
+
+    .info {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .info > div {
+        padding-top: 20px;
+    }
+
+    h1 {
+        color: var(--color-2);
+        text-transform: uppercase;
+        font-size: 50px;
+        text-align: center;
+        padding-top: 30px;
+        padding-bottom: 10px;
+    }
+
+    p {
+        color: var(--color-3);
+    }
+
+    .mail {
+        padding-left: 20px;
+    }
+
+    .mail2 {
+        padding-top: 0.9rem;
+    }
+
+    .mail-icon {
+        height: 4rem;
+    }
+
+    .phone-icon {
+        height: 5rem;
+    }
+
+    .local-icon {
+        height: 5rem;
+    }
+
+    svg {
+        fill: var(--color-2);
+        stroke: var(--color-2);
+    }
+}

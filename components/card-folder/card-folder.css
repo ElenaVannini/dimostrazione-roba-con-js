@@ -1,0 +1,47 @@
+div[data-type="card_folder"] {
+    border-radius: 4px;
+    background-color: var(--color-7);
+    text-align: center;
+
+    > :first-child {
+        height: 100%;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        align-items: center;
+        justify-items: center;
+        padding: 1rem;
+        gap: 1rem;
+        position: relative;
+
+        & > img {
+            align-self: flex-start;
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+    }
+
+    .folder-icon {
+        position: absolute;
+        inset: 1.5rem -0.4rem auto auto;
+        height: 2.5rem;
+        z-index: 2;
+    }
+
+    .svg {
+        fill: var(--color-2);
+    }
+
+    .svg-color-icon {
+        fill: var(--color-2);
+    }
+
+    @media screen and (max-width: 500px) {
+        > :first-child {
+            grid-template-columns: 1fr;
+            padding: 0.25rem;
+            gap: 0.25rem;
+        }
+    }
+}
