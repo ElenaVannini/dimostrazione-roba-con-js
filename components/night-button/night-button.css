@@ -6,13 +6,13 @@
     height: 2.5rem;
     width: 2.5rem;
     border-radius: 50%;
-    border: 1px solid #E6E6FF;
-    background-color: #0f0e47;
+    border: 1px solid var(--color-1);
+    background-color: var(--color-2);
     transform: translate(-50%, -50%);
 }
 
 #button-dark-mode > svg {
-    fill: #E6E6FF;
+    fill: var(--color-1);
     height: 2.5rem;
     width: 2.5rem;
 }
