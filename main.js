@@ -48,25 +48,11 @@ const MyComponents = {
         }
     ]
 
-    for (const data of TitleData) {
-        const title = await MyComponents.Title()
-
-        const link = title.querySelector("a")
-        link.href = data.href
-        link.innerText = data.about
-
-        await render_svg(title.querySelector('div'), data.svg)
-
-
-        title.appendChild(await MyComponents.NightButton())
-    }
-
-    await MyComponents.Menu()
-
     const CardCarouselData = [
         {
             src: 'https://picsum.photos/3000/4000?random=7',
             title: 'Prova 1',
+            year: 2020
         },
     ]
 
@@ -82,17 +68,43 @@ const MyComponents = {
         {
             href: '',
             src: 'https://picsum.photos/3000/4000?random=1',
-            title: 'Card Title 1'
+            title: 'Card Title 1',
+            year: 2020
         },
         {
             src: 'https://picsum.photos/3000/4000?random=2',
-            title: 'Card Title 2'
+            title: 'Card Title 2',
+            year: 2021
         },
         {
             src: 'https://picsum.photos/3000/4000?random=3',
-            title: 'Card Title 3'
+            title: 'Card Title 3',
+            year: 2022
         }
     ]
+
+    for (const data of TitleData) {
+        const title = await MyComponents.Title()
+
+        const link = title.querySelector("a")
+        link.href = data.href
+        link.innerText = data.about
+
+        await render_svg(title.querySelector('div'), data.svg)
+
+
+        title.appendChild(await MyComponents.NightButton())
+    }
+
+    const menu = await MyComponents.Menu()
+    const yearsContainer = menu.querySelector('div.year')
+
+    new Set(CardData.map((data) => data.year))
+        .forEach((year) => {
+            const btn = yearsContainer.appendChild(document.createElement('button'))
+            btn.innerText = year
+            btn.addEventListener('click', () => { console.log(year) })
+        })
 
     for (const data of CardCarouselData) {
         const card = await MyComponents.CardCarousel()
